@@ -1,0 +1,6 @@
+{
+  "name": "ai-test-project",
+  "version": "1.0.0",
+  "description": "ai-test 项目专用 Plugin，提供 Maven 多模块模板 Skill",
+  "skills": "./skills/"
+}

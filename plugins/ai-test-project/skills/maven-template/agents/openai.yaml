@@ -1,0 +1,4 @@
+name: maven-template
+description: Maven 多模块模板初始化 Skill，用于按项目标准创建新的微服务模块和 API 模块
+tools: "*"
+model: gpt-5.2

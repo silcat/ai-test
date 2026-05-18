@@ -1,0 +1,14 @@
+{
+  "name": "project-plugins",
+  "plugins": [
+    {
+      "name": "ai-test-project",
+      "source": { "source": "local", "path": "./plugins/ai-test-project" },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
