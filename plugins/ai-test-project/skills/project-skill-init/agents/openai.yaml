@@ -1,4 +1,0 @@
-name: project-skill-init
-description: 在项目中初始化团队 Skill 体系，创建 Plugin + Marketplace + Skill 完整结构
-tools: "*"
-model: gpt-5.2

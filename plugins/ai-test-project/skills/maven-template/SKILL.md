@@ -15,7 +15,7 @@
 │       ├── pom.xml
 │       ├── Dockerfile
 │       └── src/main/
-│           ├── java/org/muyuan/<pkg>/
+│           ├── java/org/example/<pkg>/
 │           │   ├── config/                    # [必]
 │           │   ├── controller/                # [必]
 │           │   ├── service/
@@ -42,7 +42,7 @@
     │
     └── <项目名>-<业务>-api/                    # packaging=jar ─ 对应微服务的 API 定义
         ├── pom.xml
-        └── src/main/java/org/muyuan/<pkg>/
+        └── src/main/java/org/example/<pkg>/
             ├── dto/                           # [必]
             ├── entity/                        # [必]
             ├── enums/                         # [必]
@@ -59,7 +59,7 @@
 
 ## `<pkg>` 映射规则
 
-| 业务类型 | 示例业务名 | 包路径 (org.muyuan.*) |
+| 业务类型 | 示例业务名 | 包路径 (org.example.*) |
 |---------|-----------|----------------------|
 | 独立业务 | device / i18n | `<name>` |
 | consumer 类 | device-consumer | `<name>.consumer` |
@@ -103,9 +103,9 @@ server:
 ## 初始化检查清单
 
 - [ ] 根 POM `<modules>` 声明 `<项目名>-service` / `<项目名>-service-api`
-- [ ] 父模块 `pom.xml` 新增 `<module>muyuan-<name></module>`
-- [ ] 微服务 `pom.xml`：parent → `muyuan-service`，依赖自身 `-api`
-- [ ] API `pom.xml`：parent → `muyuan-service-api`
+- [ ] 父模块 `pom.xml` 新增 `<module>example-<name></module>`
+- [ ] 微服务 `pom.xml`：parent → `example-service`，依赖自身 `-api`
+- [ ] API `pom.xml`：parent → `example-service-api`
 - [ ] 启动类：`@SpringBootApplication`
 - [ ] 资源文件：`application.yml`
 - [ ] 目录嵌套：子模块在父目录内，不平铺
