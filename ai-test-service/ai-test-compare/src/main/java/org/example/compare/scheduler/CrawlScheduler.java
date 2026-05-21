@@ -1,0 +1,13 @@
+package org.example.compare.scheduler;
+
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+@Component
+public class CrawlScheduler {
+
+    @Scheduled(cron = "0 0 3 * * ?")
+    public void dailyFullUpdate() {
+        // TODO: iterate all products, call Python crawler to refresh prices
+    }
+}
