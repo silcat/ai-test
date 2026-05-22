@@ -1,0 +1,89 @@
+<h2>比价工具 — 架构方案对比</h2>
+<p class="subtitle">已确定：Vue 3 + TS 前端 / Spring Boot 后端 / Mock 先行 / 聚焦单一商品跨平台比价</p>
+
+<div class="section">
+  <h3>方案对比</h3>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>单仓库 · Vue 嵌入 Spring Boot</h3>
+      <p>Vue 打包后的静态资源放入 Spring Boot 的 resources/static，一个 jar 包部署，一个端口。适合快速原型和单人开发，但前后端耦合紧。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>一个项目、一个端口、一个 jar</li><li>开发部署路径最短</li><li>无需 CORS / 网关</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>前后端不能独立部署/扩容</li><li>Vue HMR 需额外配置 dev proxy</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>前后端分离 · 独立项目</h3>
+      <p>Vue 项目独立于 Maven 模块之外（Vite dev server :5173，Spring Boot :8080），通过 dev proxy 联调。生产构建可托管到 Nginx 或 CDN。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>前后端完全解耦，各自独立演进</li><li>Vite HMR 原生支持，开发体验好</li><li>前端可单独部署到 CDN</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>两个项目两套构建</li><li>需要处理 CORS / dev proxy</li><li>部署多一个环节</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>前后端分离 · 前端放入 Maven 子模块</h3>
+      <p>在 ai-test 下新建 ai-test-web Maven 模块，内部用 Vite 构建 Vue 前端，通过 frontend-maven-plugin 统一构建。介于 A 和 B 之间。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>统一 Maven 管理，mvn package 一把梭</li><li>前端代码在同一个 repo 内，追溯方便</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Maven 插件版本需额外维护</li><li>Vite 和 Maven 生命周期偶有摩擦</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>我的推荐</h3>
+  <p><strong>方案 B</strong> 最适合这个阶段——你是单人开发，前端独立跑 Vite dev server 体验最好，mock 数据阶段甚至不需要启动 Java 后端。将来真要接真实数据时，前后端分离的架构也天然支持独立扩展。方案 A 初期省事但后续拆起来麻烦；方案 C 增加了 Maven 配置复杂度，收益不明显。</p>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">推荐架构草图 (方案 B)</div>
+  <div class="mockup-body">
+    <pre style="font-size:13px;line-height:1.6">
+┌─────────────────────────────────────────────┐
+│                   Browser                    │
+│          http://localhost:5173               │
+└──────────────┬──────────────────────────────┘
+               │
+    ┌──────────┴──────────┐
+    │                     │
+    ▼                     ▼
+┌──────────┐     ┌──────────────┐
+│  Vite    │     │  Spring Boot │
+│  Dev     │────▶│  :8080       │
+│  :5173   │proxy│  REST APIs   │
+│          │     │  /api/*      │
+│ Vue 3    │     │              │
+│ TS       │     │ Mock Data    │
+│          │     │ (JSON/h2)    │
+└──────────┘     └──────────────┘
+
+  前端独立项目        后端在现有 ai-test
+  D:\...\price-compare-web    D:\...\ai-test\
+                          ├── ai-test-service/
+                          │   └── ai-test-price/
+                          │       ├── controller/
+                          │       ├── service/
+                          │       └── mock/
+                          └── ai-test-service-api/
+                              └── ai-test-price-api/
+                                  ├── dto/
+                                  └── vo/
+    </pre>
+  </div>
+</div>
+
+<div class="section">
+  <h3>后端模块规划</h3>
+  <p>在现有 Maven 项目下新增 <code>ai-test-price</code> 业务模块（含 controller/service/mapper/mock），对应 <code>ai-test-price-api</code> 接口模块（dto/vo/feign）。Mock 阶段 Service 层直接返回构造数据，将来替换为真实爬虫/API 调用。</p>
+</div>

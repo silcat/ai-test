@@ -15,6 +15,7 @@
 
     <modules>
         <module>ai-test-demo</module>
+        <module>ai-test-compare</module>
     </modules>
 
     <dependencies>
