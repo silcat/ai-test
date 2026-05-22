@@ -21,6 +21,7 @@ public class ComparisonGroupController {
 
     @PostMapping
     public ComparisonGroupVO create(@RequestBody CreateGroupRequest body) {
+        validateCreateRequest(body);
         Long userId = body.getUserId() != null ? body.getUserId() : 1L;
         return toVO(groupService.create(userId, body.getName(), body.getProductIds()));
     }
@@ -68,5 +69,17 @@ public class ComparisonGroupController {
         vo.setUrl(product.getUrl());
         vo.setImageUrl(product.getImageUrl());
         return vo;
+    }
+
+    private void validateCreateRequest(CreateGroupRequest body) {
+        if (body == null) {
+            throw new IllegalArgumentException("Request body is required");
+        }
+        if (body.getName() == null || body.getName().trim().isEmpty()) {
+            throw new IllegalArgumentException("Comparison group name is required");
+        }
+        if (body.getProductIds() == null || body.getProductIds().isEmpty()) {
+            throw new IllegalArgumentException("At least one product id is required");
+        }
     }
 }
