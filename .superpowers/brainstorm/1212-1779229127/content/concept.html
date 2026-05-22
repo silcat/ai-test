@@ -1,0 +1,93 @@
+<h2>电商商品自动比价工具 — 整体概念</h2>
+<p class="subtitle">搜索引擎输入 → 跨平台比价表格 → 筛选 &amp; 收藏</p>
+
+<div class="section">
+  <h3>核心交互流程</h3>
+  <p>用户输入商品名 → 从京东/淘宝/拼多多聚合价格 → 在统一表格中对比，支持规格筛选、历史价格走势、收藏。</p>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">主页面草图 — 搜索 + 比价结果表格</div>
+  <div class="mockup-body">
+    <div style="background:#f5f5f5;border-radius:4px;padding:12px;margin-bottom:12px">
+      <input class="mock-input" placeholder="搜索商品，如 iPhone 16 Pro Max 256G …" style="width:100%;box-sizing:border-box">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="mock-button" style="background:#2563eb;color:#fff">搜索比价</button>
+        <button class="mock-button">我的收藏</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <span style="background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:3px;font-size:12px">容量: 256G</span>
+      <span style="background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:3px;font-size:12px">颜色: 黑色</span>
+      <span style="background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:3px;font-size:12px">+ 添加筛选</span>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0">
+          <th style="padding:8px;text-align:left">商品 / 规格</th>
+          <th style="padding:8px;text-align:center">京东</th>
+          <th style="padding:8px;text-align:center">淘宝</th>
+          <th style="padding:8px;text-align:center">拼多多</th>
+          <th style="padding:8px;text-align:center">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #e2e8f0">
+          <td style="padding:8px">
+            <strong>iPhone 16 Pro Max</strong><br>
+            <span style="color:#64748b;font-size:11px">256G / 黑色钛金属</span>
+          </td>
+          <td style="padding:8px;text-align:center;color:#059669;font-weight:600">¥9,499</td>
+          <td style="padding:8px;text-align:center">¥9,599</td>
+          <td style="padding:8px;text-align:center">¥9,299</td>
+          <td style="padding:8px;text-align:center">
+            <button class="mock-button" style="font-size:11px">📊 走势</button>
+            <button class="mock-button" style="font-size:11px">⭐ 收藏</button>
+          </td>
+        </tr>
+        <tr style="border-bottom:1px solid #e2e8f0">
+          <td style="padding:8px">
+            <strong>iPhone 16 Pro Max</strong><br>
+            <span style="color:#64748b;font-size:11px">512G / 白色钛金属</span>
+          </td>
+          <td style="padding:8px;text-align:center">¥10,999</td>
+          <td style="padding:8px;text-align:center;color:#059669;font-weight:600">¥10,799</td>
+          <td style="padding:8px;text-align:center">¥10,899</td>
+          <td style="padding:8px;text-align:center">
+            <button class="mock-button" style="font-size:11px">📊 走势</button>
+            <button class="mock-button" style="font-size:11px">⭐ 收藏</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:8px;font-size:11px;color:#94a3b8">最低价绿色高亮 | 点击「走势」查看历史价格 | 点击「收藏」加入收藏夹</div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>技术路线 — 请选择方向</h3>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>纯前端 SPA + Mock 数据</h3>
+      <p>React/Vue 单页应用，本地 mock 模拟搜索/比价/收藏。快速出可交互原型，将来可接入真实 API。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>前端 + 独立爬虫后端 (Python/Node)</h3>
+      <p>搭建独立后端抓取真实电商数据。体验最真，但涉及反爬、数据清洗、开发周期长。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>前端 + 基于现有 Java 项目扩展</h3>
+      <p>在当前 Spring Boot 多模块项目上搭建比价后端，前端独立。适合长期迭代，前期搭建成本高。</p>
+    </div>
+  </div>
+</div>
