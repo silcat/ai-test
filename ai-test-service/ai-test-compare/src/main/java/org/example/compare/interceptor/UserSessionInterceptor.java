@@ -1,6 +1,7 @@
 package org.example.compare.interceptor;
 
 import org.example.compare.service.UserSessionService;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
@@ -8,6 +9,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 @Component
+@ConditionalOnBean(UserSessionService.class)
 public class UserSessionInterceptor implements HandlerInterceptor {
 
     private final UserSessionService userSessionService;
