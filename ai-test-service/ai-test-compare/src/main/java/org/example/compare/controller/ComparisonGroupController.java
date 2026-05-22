@@ -1,12 +1,12 @@
-package org.example.compare.controller;
+﻿package org.example.compare.controller;
 
 import org.example.compare.entity.ComparisonGroup;
 import org.example.compare.service.ComparisonGroupService;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/comparison-groups")
@@ -19,17 +19,21 @@ public class ComparisonGroupController {
     }
 
     @PostMapping
-    public ComparisonGroup create(@RequestBody Map<String, Object> body) {
-        Long userId = Long.valueOf(body.get("userId").toString());
+    public ComparisonGroup create(@RequestBody Map<String, Object> body, HttpServletRequest request) {
+        String userToken = (String) request.getAttribute("userToken");
+        Long userId = body.containsKey("userId") ? Long.valueOf(body.get("userId").toString()) : 1L;
         String name = (String) body.get("name");
         @SuppressWarnings("unchecked")
         List<Integer> rawIds = (List<Integer>) body.get("productIds");
-        List<Long> productIds = rawIds.stream().map(Long::valueOf).collect(Collectors.toList());
+        List<Long> productIds = rawIds.stream().map(Long::valueOf).toList();
         return groupService.create(userId, name, productIds);
     }
 
     @GetMapping
-    public List<ComparisonGroup> list(@RequestParam("userId") Long userId) {
+    public List<ComparisonGroup> list(@RequestParam(value = "userId", required = false) Long userId, HttpServletRequest request) {
+        if (userId == null) {
+            userId = 1L;
+        }
         return groupService.listByUser(userId);
     }
 

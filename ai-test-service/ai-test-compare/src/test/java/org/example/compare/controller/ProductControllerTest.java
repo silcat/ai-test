@@ -9,6 +9,7 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
+import java.util.Collections;
 import java.util.List;
 
 import static org.mockito.Mockito.when;
@@ -33,7 +34,7 @@ class ProductControllerTest {
         p.setPlatform("jd");
         p.setPrice(new BigDecimal("9499"));
 
-        when(productService.search("iPhone")).thenReturn(List.of(p));
+        when(productService.search("iPhone")).thenReturn(Collections.singletonList(p));
 
         mockMvc.perform(get("/api/products/search").param("q", "iPhone"))
                 .andExpect(status().isOk())

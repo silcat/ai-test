@@ -2,6 +2,7 @@ package org.example.compare.service;
 
 import org.example.compare.entity.Product;
 import org.example.compare.mapper.ProductMapper;
+import org.example.compare.service.CrawlQueueService;
 import org.example.compare.service.impl.ProductServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,6 +11,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
+import java.util.Collections;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -23,11 +25,14 @@ class ProductServiceTest {
     @Mock
     private ProductMapper productMapper;
 
+    @Mock
+    private CrawlQueueService crawlQueueService;
+
     private ProductService productService;
 
     @BeforeEach
     void setUp() {
-        productService = new ProductServiceImpl(productMapper);
+        productService = new ProductServiceImpl(productMapper, crawlQueueService);
     }
 
     @Test
@@ -38,7 +43,7 @@ class ProductServiceTest {
         p1.setPlatform("jd");
         p1.setPrice(new BigDecimal("9499"));
 
-        when(productMapper.searchByKeyword("iPhone")).thenReturn(List.of(p1));
+        when(productMapper.searchByKeyword("iPhone")).thenReturn(Collections.singletonList(p1));
 
         List<Product> result = productService.search("iPhone");
 

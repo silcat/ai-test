@@ -2,6 +2,7 @@ package org.example.compare.service.impl;
 
 import org.example.compare.entity.ComparisonGroup;
 import org.example.compare.entity.ComparisonItem;
+import org.example.compare.entity.Product;
 import org.example.compare.mapper.ComparisonGroupMapper;
 import org.example.compare.mapper.ComparisonItemMapper;
 import org.example.compare.service.ComparisonGroupService;
@@ -50,7 +51,12 @@ public class ComparisonGroupServiceImpl implements ComparisonGroupService {
 
     @Override
     public ComparisonGroup getDetail(Long groupId) {
-        return groupMapper.selectById(groupId);
+        ComparisonGroup group = groupMapper.selectById(groupId);
+        if (group != null) {
+            List<Product> products = groupMapper.findProductsByGroupId(groupId);
+            group.setProducts(products);
+        }
+        return group;
     }
 
     @Override
