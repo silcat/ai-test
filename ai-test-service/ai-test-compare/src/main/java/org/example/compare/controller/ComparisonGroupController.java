@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/comparison-groups")
@@ -23,7 +24,7 @@ public class ComparisonGroupController {
         String name = (String) body.get("name");
         @SuppressWarnings("unchecked")
         List<Integer> rawIds = (List<Integer>) body.get("productIds");
-        List<Long> productIds = rawIds.stream().map(Long::valueOf).toList();
+        List<Long> productIds = rawIds.stream().map(Long::valueOf).collect(Collectors.toList());
         return groupService.create(userId, name, productIds);
     }
 
