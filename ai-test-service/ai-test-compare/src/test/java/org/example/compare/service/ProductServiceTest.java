@@ -1,6 +1,7 @@
 package org.example.compare.service;
 
 import org.example.compare.entity.Product;
+import org.example.compare.mapper.PriceSnapshotMapper;
 import org.example.compare.mapper.ProductMapper;
 import org.example.compare.service.CrawlQueueService;
 import org.example.compare.service.impl.ProductServiceImpl;
@@ -28,11 +29,14 @@ class ProductServiceTest {
     @Mock
     private CrawlQueueService crawlQueueService;
 
+    @Mock
+    private PriceSnapshotMapper priceSnapshotMapper;
+
     private ProductService productService;
 
     @BeforeEach
     void setUp() {
-        productService = new ProductServiceImpl(productMapper, crawlQueueService);
+        productService = new ProductServiceImpl(productMapper, crawlQueueService, priceSnapshotMapper);
     }
 
     @Test
