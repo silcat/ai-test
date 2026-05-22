@@ -5,7 +5,7 @@ spring:
   application:
     name: ai-test-compare
   datasource:
-    url: jdbc:mysql://localhost:3306/price_compare?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/price_compare?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
